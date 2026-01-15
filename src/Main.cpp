@@ -1,6 +1,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QTimer>
 #include "ControlRoomBackend.h"
 
 int main(int argc, char *argv[])
@@ -11,6 +12,8 @@ int main(int argc, char *argv[])
 
     ControlRoomBackend backend;
     engine.rootContext()->setContextProperty("Backend", &backend);
+
+    QTimer::singleShot(10000, &app, &QCoreApplication::quit);
 
     engine.loadFromModule("ControlRoom", "Main");
 
